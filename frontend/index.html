@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — StockFlow Inventory OS</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="dashboard">
+  <div class="app-layout">
+    <div id="sidebarMount"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Inventory Dashboard</h1>
+            <p class="page-subtitle">Real-time stock health, BDT valuation, and live warehouse telemetry</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="quickStockBtn">Quick Stock</button>
+          <a href="products.html" class="btn btn-primary btn-sm">+ Manage Products</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Band 1: Floating Top Status Pills -->
+        <section class="status-pills-bar">
+          <div class="status-pill">
+            <span class="pill-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div class="pill-text">
+              <span class="pill-label">Warehouse</span>
+              <span class="pill-value" id="pillStatus">Active</span>
+            </div>
+          </div>
+
+          <a href="products.html" class="status-pill">
+            <span class="pill-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </span>
+            <div class="pill-text">
+              <span class="pill-label">Products</span>
+              <span class="pill-value" id="pillProducts">—</span>
+            </div>
+          </a>
+
+          <a href="categories.html" class="status-pill">
+            <span class="pill-icon purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div class="pill-text">
+              <span class="pill-label">Categories</span>
+              <span class="pill-value" id="pillCategories">—</span>
+            </div>
+          </a>
+
+          <a href="products.html" class="status-pill">
+            <span class="pill-icon pink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <div class="pill-text">
+              <span class="pill-label">Low Stock</span>
+              <span class="pill-value" id="pillLowStock">—</span>
+            </div>
+          </a>
+
+          <a href="procurement.html" class="status-pill">
+            <span class="pill-icon orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </span>
+            <div class="pill-text">
+              <span class="pill-label">Pending POs</span>
+              <span class="pill-value" id="pillPendingPos">—</span>
+            </div>
+          </a>
+        </section>
+
+        <!-- Band 2: 4-Column Equal-Height KPI Metric Tiles -->
+        <section class="dash-kpi-row">
+          <div class="glass-tile">
+            <div class="tile-top">
+              <div class="tile-icon pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div>
+                <div class="tile-label">Total Products</div>
+                <div class="tile-sub" id="tileProductsSub">Active SKUs</div>
+              </div>
+            </div>
+            <div class="tile-big-val" id="statTotalProducts">—</div>
+            <div class="tile-slider-track">
+              <div class="tile-slider-fill fill-pink" id="sliderProducts" style="width: 72%;">—</div>
+            </div>
+          </div>
+
+          <div class="glass-tile">
+            <div class="tile-top">
+              <div class="tile-icon coral">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <div class="tile-label">Total Stock Units</div>
+                <div class="tile-sub" id="tileStockSub">Across categories</div>
+              </div>
+            </div>
+            <div class="tile-big-val" id="statTotalStock">—</div>
+            <div class="tile-slider-track">
+              <div class="tile-slider-fill fill-coral" id="sliderStock" style="width: 78%;">—</div>
+            </div>
+          </div>
+
+          <div class="glass-tile">
+            <div class="tile-top">
+              <div class="tile-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <div>
+                <div class="tile-label">Inventory Cost</div>
+                <div class="tile-sub" id="tileRetailSub">Retail: —</div>
+              </div>
+            </div>
+            <div class="tile-big-val" id="statInventoryValue">—</div>
+            <div class="tile-slider-track">
+              <div class="tile-slider-fill fill-purple" id="sliderCost" style="width: 65%;">Cost</div>
+            </div>
+          </div>
+
+          <div class="glass-tile">
+            <div class="tile-top">
+              <div class="tile-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
+              <div>
+                <div class="tile-label">Potential Profit</div>
+                <div class="tile-sub">Retail minus cost</div>
+              </div>
+            </div>
+            <div class="tile-big-val" id="statPotentialProfit">—</div>
+            <div class="tile-slider-track">
+              <div class="tile-slider-fill fill-green" id="sliderProfit" style="width: 55%;">—</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Band 3: Symmetrical 2-Column Visual Telemetry Row -->
+        <section class="dash-mid-row">
+          <!-- Left: Live Clock + Category Bars + Quick Operations -->
+          <div class="dash-col">
+            <div class="glass-panel" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+              <div class="hero-clock-header">
+                <div class="hero-sun-badge">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                  </svg>
+                </div>
+                <div style="flex:1;">
+                  <div class="hero-time" id="liveClock">--:--</div>
+                  <div class="hero-date" id="liveDate">Loading date...</div>
+                </div>
+                <div class="hero-status-chip" id="heroStockChip">— units</div>
+              </div>
+
+              <div class="cat-bar-list" id="categoryOverviewContainer">
+                <div class="empty-state" style="padding:18px;">Loading category bars...</div>
+              </div>
+            </div>
+
+            <div class="glass-panel" style="padding:16px 20px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div class="font-semibold" style="font-size:14px;">Quick Operations</div>
+                  <div class="text-muted" style="font-size:11.5px;">Instant warehouse actions</div>
+                </div>
+                <span class="badge badge-primary">Live</span>
+              </div>
+              <div class="quick-dock-buttons">
+                <button type="button" class="dock-btn" onclick="openQuickStockModal('STOCK_IN')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                  <span>Stock In</span>
+                </button>
+                <button type="button" class="dock-btn" onclick="openQuickStockModal('STOCK_OUT')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                  <span>Stock Out</span>
+                </button>
+                <a href="procurement.html" class="dock-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <span>New PO</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 2 Circular Arc Gauges + Stock Movement Flow -->
+          <div class="dash-col">
+            <div class="gauges-row">
+              <div class="gauge-card">
+                <div class="gauge-title">Profit Margin</div>
+                <div class="gauge-wrap">
+                  <svg class="gauge-svg" viewBox="0 0 120 120">
+                    <defs>
+                      <linearGradient id="orangeArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ff7a1a"/>
+                        <stop offset="100%" stop-color="#ffd60a"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="gauge-track" cx="60" cy="60" r="46" stroke-dasharray="216 289"/>
+                    <circle class="gauge-arc" id="marginGaugeArc" cx="60" cy="60" r="46" stroke="url(#orangeArcGrad)" stroke-dasharray="216 289" stroke-dashoffset="216"/>
+                  </svg>
+                  <div class="gauge-center">
+                    <div class="gauge-status-label" style="color: var(--apple-amber);">Margin</div>
+                    <div class="gauge-big-num" id="marginGaugeVal">0%</div>
+                    <div class="gauge-sub-num" id="marginGaugeSub">BDT Retail</div>
+                  </div>
+                </div>
+                <div class="gauge-actions">
+                  <a href="reports.html" class="gauge-pill-btn">Reports</a>
+                  <a href="procurement.html" class="gauge-pill-btn orange-active">Order</a>
+                </div>
+              </div>
+
+              <div class="gauge-card">
+                <div class="gauge-title">Stock Health</div>
+                <div class="gauge-wrap">
+                  <svg class="gauge-svg" viewBox="0 0 120 120">
+                    <defs>
+                      <linearGradient id="blueArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#0a84ff"/>
+                        <stop offset="100%" stop-color="#38bdf8"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="gauge-track" cx="60" cy="60" r="46" stroke-dasharray="216 289"/>
+                    <circle class="gauge-arc" id="healthGaugeArc" cx="60" cy="60" r="46" stroke="url(#blueArcGrad)" stroke-dasharray="216 289" stroke-dashoffset="216"/>
+                  </svg>
+                  <div class="gauge-center">
+                    <div class="gauge-status-label" style="color: var(--apple-cyan);">Healthy</div>
+                    <div class="gauge-big-num" id="healthGaugeVal">0%</div>
+                    <div class="gauge-sub-num" id="healthGaugeSub">0 low stock</div>
+                  </div>
+                </div>
+                <div class="gauge-actions">
+                  <a href="products.html" class="gauge-pill-btn">Catalog</a>
+                  <button type="button" class="gauge-pill-btn blue-active" onclick="openQuickStockModal('STOCK_IN')">Restock</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <h2 class="card-title">Stock Movement Flow</h2>
+                  <p class="card-subtitle">Recent Stock In vs Stock Out volume</p>
+                </div>
+                <a href="stock.html" class="btn btn-ghost btn-sm">Details</a>
+              </div>
+
+              <div class="flow-stacked-bar">
+                <div class="flow-seg-in" id="flowBarIn" style="width: 50%;"></div>
+                <div class="flow-seg-out" id="flowBarOut" style="width: 50%;"></div>
+              </div>
+
+              <div class="flow-legend">
+                <div class="flow-legend-item">
+                  <span class="flow-dot" style="background: var(--apple-lime);"></span>
+                  <span>Stock In: <strong id="flowInUnits" style="color:var(--text-primary);">0</strong> units</span>
+                </div>
+                <div class="flow-legend-item">
+                  <span class="flow-dot" style="background: var(--text-muted);"></span>
+                  <span>Stock Out: <strong id="flowOutUnits" style="color:var(--text-primary);">0</strong> units</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Band 4: Balanced 2-Column Operational Tables Row -->
+        <section class="dash-tables-row">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Low Stock Alerts</h2>
+                <p class="card-subtitle">Items at or below reorder threshold</p>
+              </div>
+              <a href="reports.html" class="btn btn-ghost btn-sm">Full Report</a>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="text-right">Qty</th>
+                    <th class="text-right">Min</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="lowStockTableBody">
+                  <tr><td colspan="4" class="empty-state">Loading alerts...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Stock Activities</h2>
+                <p class="card-subtitle">Live audit feed of incoming purchases and outgoing sales</p>
+              </div>
+              <a href="stock.html" class="btn btn-outline btn-sm">Full History</a>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Type</th>
+                    <th class="text-right">Qty</th>
+                    <th class="text-right">Change</th>
+                    <th class="text-right">Price</th>
+                    <th>Ref</th>
+                  </tr>
+                </thead>
+                <tbody id="recentActivityBody">
+                  <tr><td colspan="7" class="empty-state">Loading recent activities...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Stock In / Out Modal directly on Dashboard -->
+  <div class="modal-overlay" id="quickStockModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="quickStockTitle">Quick Stock Movement</h3>
+        <button type="button" class="modal-close" data-close-modal="quickStockModal">&times;</button>
+      </div>
+      <form id="quickStockForm">
+        <div class="modal-body">
+          <div class="segmented-control">
+            <button type="button" class="segmented-btn active-in" id="qsBtnIn">Stock In</button>
+            <button type="button" class="segmented-btn" id="qsBtnOut">Stock Out</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qsProduct">Product *</label>
+            <select id="qsProduct" class="form-select" required>
+              <option value="">Select product...</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="qsQuantity">Quantity *</label>
+              <input type="number" id="qsQuantity" class="form-control" required min="1" step="1" value="5">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qsRef">Reference</label>
+              <input type="text" id="qsRef" class="form-control" placeholder="e.g., QUICK-01">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="qsNotes">Notes</label>
+            <input type="text" id="qsNotes" class="form-control" placeholder="Optional note...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="quickStockModal">Cancel</button>
+          <button type="submit" class="btn btn-success" id="qsSubmitBtn">Confirm Stock In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

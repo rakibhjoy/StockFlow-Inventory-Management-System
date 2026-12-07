@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — StockFlow Inventory OS</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="products">
+  <div class="app-layout">
+    <div id="sidebarMount"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Products</h1>
+            <p class="page-subtitle">Manage catalog items, pricing, SKU codes, and low-stock thresholds</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="addProductBtn">+ Add Product</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="productSearch" class="form-control" placeholder="Search by name, SKU, or category...">
+              </div>
+              <select id="categoryFilter" class="form-select" style="width: auto; min-width: 180px;">
+                <option value="">All Categories</option>
+              </select>
+              <label class="checkbox-label">
+                <input type="checkbox" id="lowStockFilter">
+                <span>Low Stock Only</span>
+              </label>
+            </div>
+            <div class="text-muted" id="productCountLabel">0 products</div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>SKU</th>
+                  <th>Category</th>
+                  <th class="text-right">Purchase Price</th>
+                  <th class="text-right">Selling Price</th>
+                  <th class="text-right">Quantity</th>
+                  <th>Status</th>
+                  <th class="text-right">Stock Value</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <tr><td colspan="9" class="empty-state">Loading products...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="productModalTitle">Add New Product</h3>
+        <button type="button" class="modal-close" data-close-modal="productModal">&times;</button>
+      </div>
+      <form id="productForm">
+        <div class="modal-body">
+          <input type="hidden" id="productId">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="productName">Product Name *</label>
+              <input type="text" id="productName" class="form-control" required maxlength="150" placeholder="e.g., Wireless Mouse">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="productSku">SKU *</label>
+              <input type="text" id="productSku" class="form-control" required maxlength="60" placeholder="e.g., ELEC-MS-105">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="productCategory">Category *</label>
+            <select id="productCategory" class="form-select" required>
+              <option value="">Select a category</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="purchasePrice">Purchase Price (৳ BDT) *</label>
+              <input type="number" id="purchasePrice" class="form-control" required min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sellingPrice">Selling Price (৳ BDT) *</label>
+              <input type="number" id="sellingPrice" class="form-control" required min="0" step="0.01" placeholder="0.00">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="productQuantity">Stock Quantity *</label>
+              <input type="number" id="productQuantity" class="form-control" required min="0" step="1" value="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reorderLevel">Low-Stock Alert Threshold *</label>
+              <input type="number" id="reorderLevel" class="form-control" required min="0" step="1" value="10">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="productDescription">Description</label>
+            <textarea id="productDescription" class="form-textarea" maxlength="500" placeholder="Optional product details..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="productModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveProductBtn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
+

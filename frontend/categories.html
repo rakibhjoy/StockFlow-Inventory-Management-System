@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories — StockFlow Inventory OS</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="categories">
+  <div class="app-layout">
+    <div id="sidebarMount"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Categories</h1>
+            <p class="page-subtitle">Organize products into categories and inspect stock counts</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="addCategoryBtn">+ Add Category</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="category-grid" id="categoriesGrid">
+          <div class="empty-state">Loading categories...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Category Modal -->
+  <div class="modal-overlay" id="categoryModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="categoryModalTitle">Add Category</h3>
+        <button type="button" class="modal-close" data-close-modal="categoryModal">&times;</button>
+      </div>
+      <form id="categoryForm">
+        <div class="modal-body">
+          <input type="hidden" id="categoryId">
+          <div class="form-group">
+            <label class="form-label" for="categoryName">Category Name *</label>
+            <input type="text" id="categoryName" class="form-control" required maxlength="100" placeholder="e.g., Electronics">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="categoryDescription">Description</label>
+            <textarea id="categoryDescription" class="form-textarea" maxlength="500" placeholder="Short description of products in this category..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="categoryModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveCategoryBtn">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Products in Category Modal -->
+  <div class="modal-overlay" id="categoryProductsModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="categoryProductsTitle">Products in Category</h3>
+        <button type="button" class="modal-close" data-close-modal="categoryProductsModal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 0;">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>SKU</th>
+                <th class="text-right">Purchase Price</th>
+                <th class="text-right">Selling Price</th>
+                <th class="text-right">Quantity</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="categoryProductsBody">
+              <tr><td colspan="6" class="empty-state">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="categoryProductsModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/categories.js"></script>
+</body>
+</html>
+

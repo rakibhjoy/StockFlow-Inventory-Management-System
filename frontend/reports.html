@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — StockFlow Inventory OS</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="reports">
+  <div class="app-layout">
+    <div id="sidebarMount"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Reports & Analytics</h1>
+            <p class="page-subtitle">Inventory valuation, stock reports, low-stock alerts, purchase & movement history</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" id="exportCsvBtn">Export CSV</button>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">Print Report</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Total Inventory Value Summary -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Cost Value</div>
+              <div class="stat-value" id="repCostValue">—</div>
+              <div class="stat-meta">Based on purchase price</div>
+            </div>
+            <div class="stat-icon primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Retail Value</div>
+              <div class="stat-value" id="repRetailValue">—</div>
+              <div class="stat-meta">Based on selling price</div>
+            </div>
+            <div class="stat-icon info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Estimated Gross Profit</div>
+              <div class="stat-value" id="repProfitValue">—</div>
+              <div class="stat-meta">Retail minus cost value</div>
+            </div>
+            <div class="stat-icon success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Stock Units</div>
+              <div class="stat-value" id="repTotalUnits">—</div>
+              <div class="stat-meta" id="repTotalProductsMeta">Across 0 products</div>
+            </div>
+            <div class="stat-icon warning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Report Tabs -->
+        <div class="tabs" id="reportTabs">
+          <button class="tab-btn active" data-tab="product-stock">Product Stock Report</button>
+          <button class="tab-btn" data-tab="low-stock">Low-Stock Report</button>
+          <button class="tab-btn" data-tab="purchase-history">Purchase History</button>
+          <button class="tab-btn" data-tab="stock-movement">Stock Movement History</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="reportTableTitle">Product Stock Report</h2>
+              <p class="card-subtitle" id="reportTableSubtitle">Complete inventory valuation per product</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table id="reportTable">
+              <thead id="reportTableHead"></thead>
+              <tbody id="reportTableBody">
+                <tr><td class="empty-state">Loading report data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
+

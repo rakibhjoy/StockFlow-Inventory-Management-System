@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Movement — StockFlow Inventory OS</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="stock">
+  <div class="app-layout">
+    <div id="sidebarMount"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggleBtn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Stock Management</h1>
+            <p class="page-subtitle">Record Stock In (Purchases) and Stock Out (Sales) with automatic inventory updates</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="grid-sidebar-layout">
+          <!-- Left: Record Stock Movement -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Record Stock Movement</h2>
+                <p class="card-subtitle">Negative stock is automatically prevented</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="segmented-control">
+                <button type="button" class="segmented-btn active-in" id="btnTypeIn">Stock In (Purchase)</button>
+                <button type="button" class="segmented-btn" id="btnTypeOut">Stock Out (Sale)</button>
+              </div>
+
+              <form id="stockForm">
+                <div class="form-group">
+                  <label class="form-label" for="stockProduct">Select Product *</label>
+                  <select id="stockProduct" class="form-select" required>
+                    <option value="">Choose a product...</option>
+                  </select>
+                </div>
+
+                <div class="stock-preview-box" id="stockPreviewBox" style="display:none;">
+                  <div>
+                    <div class="text-muted" style="font-size:12px;">Current Availability</div>
+                    <div class="font-semibold" id="previewCurrentStock">0 units</div>
+                  </div>
+                  <div id="previewStatusBadge"></div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="stockQuantity">Quantity *</label>
+                    <input type="number" id="stockQuantity" class="form-control" required min="1" step="1" placeholder="e.g., 10">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stockUnitPrice">Unit Price (৳ BDT)</label>
+                    <input type="number" id="stockUnitPrice" class="form-control" min="0" step="0.01" placeholder="Auto-filled">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="stockReference">Reference Number</label>
+                  <input type="text" id="stockReference" class="form-control" maxlength="80" placeholder="e.g., INV-2026-091 or RESTOCK-01">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="stockNotes">Notes</label>
+                  <textarea id="stockNotes" class="form-textarea" maxlength="500" placeholder="Optional reason or customer/supplier note..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success" id="submitStockBtn" style="width:100%;">
+                  Confirm Stock In
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right: Current Stock Availability + Transaction History -->
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Stock Transaction History</h2>
+                  <p class="card-subtitle">Complete audit trail of stock movements</p>
+                </div>
+                <div class="toolbar-group">
+                  <select id="filterProduct" class="form-select" style="width:auto; min-width:160px;">
+                    <option value="">All Products</option>
+                  </select>
+                  <select id="filterType" class="form-select" style="width:auto;">
+                    <option value="">All Types</option>
+                    <option value="STOCK_IN">Stock In</option>
+                    <option value="STOCK_OUT">Stock Out</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Product</th>
+                      <th>Type</th>
+                      <th class="text-right">Qty</th>
+                      <th class="text-right">Change</th>
+                      <th class="text-right">Unit Price</th>
+                      <th>Reference</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactionsTableBody">
+                    <tr><td colspan="7" class="empty-state">Loading transactions...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Current Stock Availability</h2>
+                  <p class="card-subtitle">Live on-hand quantities across all products</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>SKU</th>
+                      <th>Category</th>
+                      <th class="text-right">Available</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="availabilityTableBody">
+                    <tr><td colspan="5" class="empty-state">Loading stock availability...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/stock.js"></script>
+</body>
+</html>
+
