@@ -2,6 +2,10 @@
 
 > **Purpose of this document:** This is a complete, self-contained technical reference for the **StockFlow Inventory Management System**. You can read it to learn how every folder and layer works (Database, Spring Boot Backend, and Vanilla JS Frontend), or paste it directly into any AI assistant so it immediately understands the full architecture, data model, API contracts, and business workflows.
 
+## Dashboard Screenshot
+
+![StockFlow Inventory Dashboard](docs/screenshots/dashboard-home.png)
+
 ---
 
 ## 1. Project Overview & Tech Stack

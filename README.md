@@ -2,6 +2,10 @@
 
 A clean, modern, full-stack **Inventory Management System** built with a separated **HTML5 / CSS3 / Vanilla JavaScript** frontend and a **Java Spring Boot** REST API backend powered by **MySQL** and **Spring Data JPA / Hibernate**.
 
+## Dashboard Preview
+
+![StockFlow Inventory Dashboard](docs/screenshots/dashboard-home.png)
+
 ---
 
 ## Features
